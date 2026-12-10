@@ -11,6 +11,9 @@ RUN pnpm install --frozen-lockfile
 COPY packages/shared packages/shared
 COPY apps/api apps/api
 COPY apps/web apps/web
+ARG VITE_ANALYTICS_DOMAIN
+ARG VITE_ANALYTICS_ENDPOINT
+ARG VITE_UMAMI_WEBSITE_ID
 RUN pnpm build
 RUN pnpm deploy --filter @em-todo/api --prod /prod/api
 

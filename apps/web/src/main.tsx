@@ -11,6 +11,10 @@ import { initializeTheme } from "./shared/hooks/useTheme.js";
 import { persistOptions, queryClient } from "./shared/services/query-client.js";
 import "./styles.css";
 
+import { trackLandingPage } from "./analytics.js";
+
+trackLandingPage();
+
 initializeTheme();
 
 onlineManager.setEventListener(setOnline => {
