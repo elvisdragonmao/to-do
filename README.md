@@ -176,12 +176,6 @@ docker compose config
 
 ### 首頁瀏覽統計
 
-網址與部署設定公開，預設不啟用。設定 `VITE_ANALYTICS_DOMAIN` 為正式站主機名、
-`VITE_ANALYTICS_ENDPOINT` 為 HTTPS 收集端點，並重建前端。啟用 Umami 時使用
-`https://你的統計站/api/send` 並設定 `VITE_UMAMI_WEBSITE_ID`。自訂收集器可留空網站 ID，
-接收 `{hostname, url, title}` 的 JSON POST，再轉發給 GA4 或其他分析服務。GA4 的
-Measurement Protocol 金鑰應保留在收集器，不能放在前端環境變數裡。
+網址與部署設定公開，預設不啟用。設定 `VITE_ANALYTICS_DOMAIN` 為正式站主機名、`VITE_ANALYTICS_ENDPOINT` 為 HTTPS 收集端點，並重建前端。啟用 Umami 時使用 `https://你的統計站/api/send` 並設定 `VITE_UMAMI_WEBSITE_ID`。自訂收集器可留空網站 ID，接收 `{hostname, url, title}` 的 JSON POST，再轉發給 GA4 或其他分析服務。GA4 的 Measurement Protocol 金鑰應保留在收集器，不能放在前端環境變數裡。
 
-只在正式主機名的根路徑送出一次固定頁名的瀏覽事件。應用程式不會執行第三方追蹤
-腳本，也不會傳送帳號、內容、動態路徑、網址參數、referrer 或 Cookie。有設 CSP 的部署
-需在 `connect-src` 允許該 HTTPS 收集端點。
+只在正式主機名的根路徑送出一次固定頁名的瀏覽事件。應用程式不會執行第三方追蹤腳本，也不會傳送帳號、內容、動態路徑、網址參數、referrer 或 Cookie。有設 CSP 的部署需在 `connect-src` 允許該 HTTPS 收集端點。
